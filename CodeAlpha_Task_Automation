@@ -1,0 +1,35 @@
+import os
+import shutil
+
+def arrange_images(source_dir, destination_dir):
+    # Ensure destination directory exists
+    if not os.path.exists(destination_dir):
+        os.makedirs(destination_dir)
+        print(f"directory was created: {destination_dir}")
+
+    # Iterate over files in the source directory
+    for filename in os.listdir(source_dir):
+        if filename.lower().endswith(('.jpg', '.jpeg')):
+            source_path = os.path.join(source_dir, filename)
+            destination_path = os.path.join(destination_dir, filename)
+
+            # Move the file
+            try:
+                shutil.move(source_path, destination_path)
+                print(f"Moved: {filename}")
+            except shutil.Error as e:
+                print(f"Error moving {filename}: {e}")
+
+if __name__ == "__main__":
+    # Define your source and destination directories
+    # Replace 'path/to/source' and 'path/to/destination' with actual paths
+    source_directory = "./source_images"
+    destination_directory = "./organized_images"
+    
+    # Create dummy source directory and files for testing if needed
+    # os.makedirs(source_directory, exist_ok=True)
+    # open(os.path.join(source_directory, 'pic1.jpg'), 'a').close()
+    # open(os.path.join(source_directory, 'doc.txt'), 'a').close()
+
+    organize_images(source_directory, destination_directory)
+    print("\nImage organization complete.")
